@@ -1,26 +1,33 @@
-# Hi, I’m Razvan Cristofor
+# Razvan Cristofor
 
-I’m a full-stack developer building web, Android, iOS and desktop applications. I work across the stack, from database design and APIs to the screens people use every day.
+**Full-stack developer · Web, Android, iOS & desktop**  
+[razvancristofor.ro](https://razvancristofor.ro)
 
-I build software for teams that need to track shifts, coordinate deliveries, manage inventory and reconcile daily sales. I also work on e-commerce and messaging integrations.
+I build software for real-time voice calls, workforce management and commerce. My work spans mobile and desktop clients, backend services, database design and the recovery logic that keeps them in sync.
 
-## What I build with
+## Selected engineering work
 
-| Area | Tools |
-| --- | --- |
-| Web | TypeScript, React, Next.js |
-| Mobile | Kotlin Multiplatform, Compose Multiplatform, Swift |
-| Desktop | C#, Electron |
-| Backend and infrastructure | Node.js, Python, SQL, Docker |
+### Real-time voice AI
+I built a phone assistant that streams call audio through speech recognition, a language model and speech synthesis. One of the hardest parts is knowing when to respond. The turn controller gives callers more time after a hesitation, cancels a pending response if they resume speaking and filters out repeated transcript segments.
 
-## Selected work
+*Twilio Media Streams · Deepgram · OpenAI · ElevenLabs · TypeScript*
 
-- **[VR – Hub Management](https://github.com/Winleaks/vr-manager-windows)** · A Windows app for sales, inventory and daily cash management. I made numeric fields accept both decimal commas and decimal points when people type or paste amounts.
-- **[VR Driver](https://github.com/Winleaks/vr-driver-releases/releases)** · Android releases for a delivery driver app. This repository distributes signed APKs.
+### Cross-platform workforce management
+A worker clocks in, the server saves the shift, and the connection drops before the app receives confirmation. I built the reconciliation logic to check the exact shift against server state before treating the operation as successful. The app reconnects automatically and pauses scans while it has only cached data.
 
-## Open-source contributions
+*Kotlin Multiplatform · Compose Multiplatform · Swift · Next.js*
 
-- **[Puddle #219](https://github.com/ezp2p/puddle/pull/219) · Merged** — Fixed a bug that left peers trying to connect to an outdated address. Added a regression test covering two ways the address can change.
-- **[Microsoft Azure Functions for VS Code #5459](https://github.com/microsoft/vscode-azurefunctions/pull/5459) · Pull request** — Proposed showing the required SignalR setting when a developer selects a function template. Added six tests for the project and function creation flows in PowerShell and C#.
+### E-commerce infrastructure
+I built background processing for payment checks and shipment tracking. Each worker claims a job inside a database transaction and receives a unique lease. If another worker takes over, the original worker can no longer overwrite the new result. The same backend handles expiring stock reservations.
 
-[Visit my website](https://razvancristofor.ro)
+*Next.js · TypeScript · PostgreSQL*
+
+### [VR – Hub Management](https://github.com/Winleaks/vr-manager-windows)
+I built a Windows application that connects production, inventory and cash management. Recording a production run updates raw materials and finished goods in one transaction. If a sale exceeds available stock, the system rejects it without leaving partial accounting entries. I added regression tests for both cases.
+
+*Electron · React · SQLite · [Transaction tests](https://github.com/Winleaks/vr-manager-windows/blob/main/electron/database/inventoryTransactions.test.mts)*
+
+## Open source
+
+- **[Puddle #219](https://github.com/ezp2p/puddle/pull/219) · Merged** — Fixed stale peer discovery by republishing a seeder’s address when its public endpoint changes. Added regression coverage for network joins and address changes.
+- **[Microsoft Azure Functions for VS Code #5459](https://github.com/microsoft/vscode-azurefunctions/pull/5459) · Pull request** — Added SignalR configuration guidance to the template picker and six tests covering project and function creation across PowerShell and C#.
